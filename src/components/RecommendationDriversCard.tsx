@@ -257,7 +257,7 @@ export const RecommendationDriversCard: React.FC<RecommendationDriversCardProps>
           </span>
           {diferencialLucro !== 0 && (
             <span className={`text-[11px] font-mono font-bold tabular-nums ${diferencialLucro >= 0 ? 'text-emerald-400' : 'text-amber-400'}`}>
-              Diferença Robusto vs Hoje: {diferencialLucro >= 0 ? '+' : ''}R$ {diferencialLucro.toFixed(2)}/cab
+              Diferença Robusto vs Hoje: {diferencialLucro >= 0 ? '+' : ''}R$ {diferencialLucro.toFixed(2)}/ani
             </span>
           )}
         </div>

@@ -1267,9 +1267,9 @@ const NOMES_AMIGAVEIS: Record<string, string> = {
   segurosMes: 'Seguros Patrimoniais',
   financiamentoMes: 'Financiamento/Dívida',
   salarioMinimo: 'Salário Base (R$)',
-  boisMaoDeObra: 'Relação Bois/Funcionário',
+  boisMaoDeObra: 'Relação Ani/Funcionário',
   encargosTrabalhistas: 'Encargos Trabalhistas (%)',
-  animaisHa: 'Lotação (cab/ha)'
+  animaisHa: 'Lotação (ani/ha)'
 };
 
 export function runLHSSimulation(inputs: SimulationInputs, iterations: number = 100000): LHSSimulationResults {

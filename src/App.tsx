@@ -2273,11 +2273,11 @@ export default function App() {
       "Categoria", 
       "Inclusão (% MS)", 
       "Inclusão (% MN)", 
-      "Qtd. MS / Cab (kg)", 
-      "Qtd. MN / Cab (kg)", 
+      "Qtd. MS / Ani (kg)", 
+      "Qtd. MN / Ani (kg)", 
       `Total Diário Lote (${batchSize} anim) (kg)`, 
       "Preço / kg MN (R$)", 
-      "Custo Cab/Dia (R$)"
+      "Custo Ani/Dia (R$)"
     ]);
 
     let totalPctMS = 0;
@@ -2755,11 +2755,11 @@ export default function App() {
                 <th>Tipo</th>
                 <th class="num">Inclusão MS</th>
                 <th class="num">Inclusão MN</th>
-                <th class="num">Qtd. MS / Cab. (kg)</th>
-                <th class="num">Qtd. MN / Cab. (kg)</th>
+                <th class="num">Qtd. MS / Ani. (kg)</th>
+                <th class="num">Qtd. MN / Ani. (kg)</th>
                 <th class="num">Total p/ Lote (${batchSize} anim) (kg MN)</th>
                 <th class="num">Preço / kg MN</th>
-                <th class="num">Custo Cab/Dia</th>
+                <th class="num">Custo Ani/Dia</th>
               </tr>
             </thead>
             <tbody>
@@ -4671,7 +4671,7 @@ export default function App() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                       <InputGroup label="Lotação" name="animaisHa" value={inputs.animaisHa} unit="ani/ha" onChange={handleInputChange} step={0.1} extraInfo={`${(inputs.capacidadeEstatica / Math.max(0.1, inputs.animaisHa)).toFixed(1)} ha`} tooltip="Densidade média de cabeças por hectare na área total do projeto (baias, corredores, silos e lagoas). Normaliza lucro, VPL e receita por hectare na aba Resultados." error={errors.animaisHa} />
-                      <InputGroup label="Área por Animal" name="areaAnimalM2" value={inputs.areaAnimalM2} unit="m²/cab" onChange={handleInputChange} step={0.5} tooltip="Área física ocupada por cabeça nas baias de confinamento (ex: 15 a 30 m²/cab). Usada no cálculo do Custo de Oportunidade da Terra e na Eficiência de Uso da Terra na aba ESG." error={errors.areaAnimalM2} />
+                      <InputGroup label="Área por Animal" name="areaAnimalM2" value={inputs.areaAnimalM2} unit="m²/ani" onChange={handleInputChange} step={0.5} tooltip="Área física ocupada por cabeça nas baias de confinamento (ex: 15 a 30 m²/ani). Usada no cálculo do Custo de Oportunidade da Terra e na Eficiência de Uso da Terra na aba ESG." error={errors.areaAnimalM2} />
                       <InputGroup label="Valor Terra" name="valorTerraHa" value={inputs.valorTerraHa} unit="R$/ha" onChange={handleInputChange} isCurrency tooltip="Valor médio de mercado de um hectare de terra na região do confinamento (R$/ha). Usado junto da área por animal e da taxa de arrendamento para calcular o Custo de Oportunidade da Terra." error={errors.valorTerraHa} />
                       <InputGroup label="Arrendamento" name="arrendamentoTerraPerc" value={inputs.arrendamentoTerraPerc} unit="% a.a." onChange={handleInputChange} step={0.1} tooltip="Taxa anual de remuneração fundiária (arrendamento teórico sobre o valor da terra) usada para apurar o custo de oportunidade da área ocupada pelo confinamento." error={errors.arrendamentoTerraPerc} />
                     </div>
@@ -4790,7 +4790,7 @@ export default function App() {
                             onChange={handleInputChange} 
                             step={1} 
                             isInteger
-                            tooltip="Capacidade máxima de alojamento simultâneo do confinamento. É a variável estrutural prioritária: utilizada na análise de resultados para ratear todas as despesas administrativas, salários e custos fixos mensais por cabeça de boi alojada, bem como na determinação do volume de compra e venda física no Mercado."
+                            tooltip="Capacidade máxima de alojamento simultâneo do confinamento. É a variável estrutural prioritária: utilizada na análise de resultados para ratear todas as despesas administrativas, salários e custos fixos mensais por animal alojado, bem como na determinação do volume de compra e venda física no Mercado."
                             error={errors.capacidadeEstatica} 
                           />
                         </div>
@@ -4852,7 +4852,7 @@ export default function App() {
                             </p>
                           </div>
                           <div className="bg-[#101726]/80 p-3 rounded-xl border border-emerald-500/30">
-                            <p className="text-[9px] text-emerald-400 uppercase font-bold mb-1">Custo/Cab/Mês</p>
+                            <p className="text-[9px] text-emerald-400 uppercase font-bold mb-1">Custo/Ani/Mês</p>
                             <p className="text-base font-black text-emerald-400">
                               {formatCurrency(
                                 ((inputs.boisMaoDeObra > 0 ? inputs.salarioMinimo * (1 + inputs.encargosTrabalhistas / 100) * (inputs.capacidadeEstatica / inputs.boisMaoDeObra) : 0) + 
@@ -4886,17 +4886,17 @@ export default function App() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-2">
                       <div className="space-y-4">
                         <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">Mão de Obra (CLT)</h3>
-                        <InputGroup label="Bois/Homem" name="boisMaoDeObra" value={inputs.boisMaoDeObra} unit="ani/hom" onChange={handleInputChange} isInteger tooltip="Número de cabeças sob a responsabilidade de cada trabalhador operacional. Utilizado na análise de resultados para projetar o total de colaboradores de campo CLT exigidos pela operação, calculando as despesas mensais de equipe e a eficiência operacional por cabeça alojada." error={errors.boisMaoDeObra} />
+                        <InputGroup label="Ani/Homem" name="boisMaoDeObra" value={inputs.boisMaoDeObra} unit="ani/hom" onChange={handleInputChange} isInteger tooltip="Número de cabeças sob a responsabilidade de cada trabalhador operacional. Utilizado na análise de resultados para projetar o total de colaboradores de campo CLT exigidos pela operação, calculando as despesas mensais de equipe e a eficiência operacional por cabeça alojada." error={errors.boisMaoDeObra} />
                         <InputGroup label="Encargos" name="encargosTrabalhistas" value={inputs.encargosTrabalhistas} unit="%" onChange={handleInputChange} tooltip="Incidência percentual de contribuições sociais, trabalhistas e previdenciárias sobre a folha bruta. Utilizado na análise de resultados no cálculo do custo real de contratação da equipe de campo CLT que irá compor o Custo Operacional Efetivo (COE) mensal." error={errors.encargosTrabalhistas} />
                         <InputGroup label="Salário Base" name="salarioMinimo" value={inputs.salarioMinimo} unit="R$" onChange={handleInputChange} isCurrency tooltip="Remuneração média nominal mensal adotada para a equipe de trato e curral. Utilizado na análise de resultados para dimensionar o custo financeiro da folha de pagamento, incidindo diretamente no Custo Operacional Total (COT) e definindo a escala necessária para diluição dos custos de recursos humanos." extraInfo={`Total CLT: ${formatCurrency(inputs.boisMaoDeObra > 0 ? inputs.salarioMinimo * (1 + inputs.encargosTrabalhistas / 100) * (inputs.capacidadeEstatica / inputs.boisMaoDeObra) : 0)}/mês`} error={errors.salarioMinimo} />
                       </div>
                       
                       <div className="space-y-4">
                         <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">Custos Fixos de Gestão</h3>
-                        <InputGroup label="Assistência" name="assistenciaTecnicaMes" value={inputs.assistenciaTecnicaMes} unit="R$/mês" onChange={handleInputChange} step={0.01} isCurrency tooltip="Despesa mensal fixa com assessoria veterinária, nutricional e de auditoria de manejo. Utilizado na análise de resultados para o cálculo das despesas administrativas e de suporte zootécnico, sendo rateado entre o total de cabeças confinadas para apurar o custo fixo por boi comercializado." error={errors.assistenciaTecnicaMes} />
+                        <InputGroup label="Assistência" name="assistenciaTecnicaMes" value={inputs.assistenciaTecnicaMes} unit="R$/mês" onChange={handleInputChange} step={0.01} isCurrency tooltip="Despesa mensal fixa com assessoria veterinária, nutricional e de auditoria de manejo. Utilizado na análise de resultados para o cálculo das despesas administrativas e de suporte zootécnico, sendo rateado entre o total de cabeças confinadas para apurar o custo fixo por ani comercializado." error={errors.assistenciaTecnicaMes} />
                         <InputGroup label="Pró-labore" name="proLaboreMes" value={inputs.proLaboreMes} unit="R$/mês" onChange={handleInputChange} step={0.01} isCurrency tooltip="Retirada fixa mensal atribuída aos proprietários ou diretores pelo gerenciamento administrativo do confinamento. Utilizado na análise de resultados como custo operacional imobilizado, compondo o custo operacional total (COT) e impactando indiretamente as análises de risco de fluxo de caixa." error={errors.proLaboreMes} />
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <InputGroup label="Energia Elétrica" name="energiaEletricaMes" value={inputs.energiaEletricaMes} unit="R$/mês" onChange={handleInputChange} step={0.01} isCurrency tooltip="Gasto estimado mensal com energia do escritório e de abastecimento, internet e telefonia. Utilizável na análise de resultados (rateio fixo administrativo), sendo diluído por boi/dia para cálculo do custo fixo operacional médio." error={errors.energiaEletricaMes} />
+                          <InputGroup label="Energia Elétrica" name="energiaEletricaMes" value={inputs.energiaEletricaMes} unit="R$/mês" onChange={handleInputChange} step={0.01} isCurrency tooltip="Gasto estimado mensal com energia do escritório e de abastecimento, internet e telefonia. Utilizável na análise de resultados (rateio fixo administrativo), sendo diluído por ani/dia para cálculo do custo fixo operacional médio." error={errors.energiaEletricaMes} />
                           <InputGroup label="Reparos & Manutenção" name="reparosManutencaoMes" value={inputs.reparosManutencaoMes} unit="R$/mês" onChange={handleInputChange} step={0.01} isCurrency tooltip="Provisão mensal para manter benfeitorias, pistas de cochos, cercas e maquinários ativos. Utilizado na análise de resultados para o cálculo das despesas operacionais correntes, prevenindo a sobrevalorização de receitas ao prever o desgaste predial e o desgaste do maquinário de ração." error={errors.reparosManutencaoMes} />
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -4942,16 +4942,16 @@ export default function App() {
                       </button>
                     </div>
                     
-                    <div className="overflow-x-auto -mx-6 px-6">
-                      <table className="w-full text-left border-collapse min-w-[600px]">
+                    <div className="w-full">
+                      <table className="w-full text-left border-collapse table-fixed">
                         <thead>
                           <tr className="border-b border-slate-800/65">
-                            <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2">Descrição</th>
-                            <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2">Valor Principal (R$)</th>
-                            <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2">Taxa de Juros (% a.a.)</th>
-                            <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2">Prazo (Meses)</th>
-                            <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider px-2">Parcela Estimada (R$)</th>
-                            <th className="pb-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider text-right px-2">Ações</th>
+                            <th className="w-[26%] pb-2 text-[8.5px] leading-tight font-bold text-slate-400 uppercase tracking-tight px-1">Descrição</th>
+                            <th className="w-[20%] pb-2 text-[8.5px] leading-tight font-bold text-slate-400 uppercase tracking-tight px-1">Valor Principal (R$)</th>
+                            <th className="w-[15%] pb-2 text-[8.5px] leading-tight font-bold text-slate-400 uppercase tracking-tight px-1">Taxa de Juros (% a.a.)</th>
+                            <th className="w-[13%] pb-2 text-[8.5px] leading-tight font-bold text-slate-400 uppercase tracking-tight px-1">Prazo (Meses)</th>
+                            <th className="w-[19%] pb-2 text-[8.5px] leading-tight font-bold text-slate-400 uppercase tracking-tight px-1">Parcela Estimada (R$)</th>
+                            <th className="w-[7%] pb-2 text-[8.5px] leading-tight font-bold text-slate-400 uppercase tracking-tight text-right px-1">Ações</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-800/40">
@@ -4964,55 +4964,55 @@ export default function App() {
                               
                             return (
                               <tr key={item.id ? `${item.id}-${idx}` : `fin-${idx}`} className="hover:bg-[#121826]/40 transition-colors group">
-                                <td className="py-2.5 px-2">
+                                <td className="py-2 px-1">
                                   <TableInput
                                     value={item.descricao}
                                     onChange={(val) => handleFinancingItemChange(item.id, 'descricao', val)}
                                     isNumber={false}
-                                    className="font-semibold text-slate-100 bg-transparent border-none focus:ring-0 w-full"
+                                    className="font-semibold text-slate-100 bg-transparent border-none focus:ring-0 w-full !px-1 !py-1 !text-[10.5px]"
                                     tooltip="Ex: Trator Principal, Silo Metálico, Custeio Safra."
                                   />
                                 </td>
-                                <td className="py-2.5 px-2">
+                                <td className="py-2 px-1">
                                   <TableInput
                                     value={item.valorPrincipal}
                                     onChange={(val) => handleFinancingItemChange(item.id, 'valorPrincipal', val)}
                                     isCurrency
-                                    className="text-slate-300 bg-transparent border-none focus:ring-0 w-full"
+                                    className="text-slate-300 bg-transparent border-none focus:ring-0 w-full !px-1 !py-1 !text-[10.5px]"
                                     tooltip="Valor total financiado (principal)."
                                   />
                                 </td>
-                                <td className="py-2.5 px-2">
+                                <td className="py-2 px-1">
                                   <TableInput
                                     value={item.taxaJurosAnual}
                                     onChange={(val) => handleFinancingItemChange(item.id, 'taxaJurosAnual', val)}
                                     isPercentage
-                                    className="text-slate-300 bg-transparent border-none focus:ring-0 w-full"
+                                    className="text-slate-300 bg-transparent border-none focus:ring-0 w-full !px-1 !py-1 !text-[10.5px]"
                                     tooltip="Taxa de juros anual nominal."
                                   />
                                 </td>
-                                <td className="py-2.5 px-2">
+                                <td className="py-2 px-1">
                                   <TableInput
                                     value={item.prazoMeses}
                                     onChange={(val) => handleFinancingItemChange(item.id, 'prazoMeses', val)}
-                                    className="text-slate-300 bg-transparent border-none focus:ring-0 w-full"
+                                    className="text-slate-300 bg-transparent border-none focus:ring-0 w-full !px-1 !py-1 !text-[10.5px]"
                                     tooltip="Prazo total do financiamento em meses."
                                   />
                                 </td>
-                                <td className="py-2.5 px-2">
-                                  <div className="text-sm font-bold text-indigo-400">
+                                <td className="py-2 px-1">
+                                  <div className="text-[11px] font-bold text-indigo-400 truncate">
                                     {formatCurrency(item.valorParcela || pmt)}
                                   </div>
                                   {item.valorParcela && (
-                                    <div className="text-[10px] text-slate-500 italic">Valor manual</div>
+                                    <div className="text-[9px] text-slate-500 italic">Valor manual</div>
                                   )}
                                 </td>
-                                <td className="py-2.5 px-2 text-right">
+                                <td className="py-2 px-1 text-right">
                                   <button
                                     onClick={() => removeFinancingItem(item.id)}
-                                    className="p-1.5 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-all"
+                                    className="p-1 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-all"
                                   >
-                                    <Trash2 className="w-4 h-4" />
+                                    <Trash2 className="w-3.5 h-3.5" />
                                   </button>
                                 </td>
                               </tr>
@@ -5230,32 +5230,14 @@ export default function App() {
                       </div>
                     </div>
                     <div className="space-y-3">
-                      <div className="flex flex-col gap-2">
-                        <InputGroup label="Sanidade" name="custoSanidadePorBoi" value={inputs.custoSanidadePorBoi} unit="R$/boi" onChange={handleInputChange} isCurrency tooltipPlacement="right" tooltip="Custo acumulado planejado por boi com vacinas, tratamentos clínicos e de rebanho. É utilizado na análise de resultados dentro do cálculo dos Custos Variáveis por ciclo, sendo chave na saúde preventiva para resguardar o GMD e conter as perdas por óbitos (Mortalidade)." error={errors.custoSanidadePorBoi} />
-                        <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                          {[
-                            { label: 'Otimista', value: 75, color: 'bg-emerald-950/40 text-emerald-400 border-emerald-900/30' },
-                            { label: 'Realista', value: 100, color: 'bg-indigo-950/40 text-indigo-400 border-indigo-900/30' },
-                            { label: 'Pessimista', value: 160, color: 'bg-rose-950/40 text-rose-400 border-rose-900/30' }
-                          ].map(preset => (
-                            <button
-                              key={preset.label}
-                              onClick={() => handleInputChange({ target: { name: 'custoSanidadePorBoi', value: preset.value.toString(), type: 'number' } } as any)}
-                              className={`whitespace-nowrap px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all hover:scale-105 ${preset.color}`}
-                              title={`Aplica o custo de R$ ${preset.value} por animal para o cenário ${preset.label.toLowerCase()}.`}
-                            >
-                              {preset.label}: R$ {preset.value}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
+                      <InputGroup label="Sanidade" name="custoSanidadePorBoi" value={inputs.custoSanidadePorBoi} unit="R$/ani" onChange={handleInputChange} isCurrency tooltipPlacement="right" tooltip="Custo acumulado planejado por ani com vacinas, tratamentos clínicos e de rebanho. É utilizado na análise de resultados dentro do cálculo dos Custos Variáveis por ciclo, sendo chave na saúde preventiva para resguardar o GMD e conter as perdas por óbitos (Mortalidade)." error={errors.custoSanidadePorBoi} />
                       <InputGroup label="Frete & Taxas" name="fretePorAnimal" value={inputs.fretePorAnimal} unit="R$/ani" onChange={handleInputChange} isCurrency tooltipPlacement="right" tooltip={`Soma das despesas de deslocamento de boiada, taxas de GTA, balança e rastreabilidade individual. Utilizado na análise de resultados no painel de custos variáveis totais para desconto direto nos saldos de faturamento e margens da aba de Mercado.`} error={errors.fretePorAnimal} />
                       <div className="grid grid-cols-2 gap-4">
-                        <InputGroup label="Comissão Compra" name="comissaoCompraPerc" value={inputs.comissaoCompraPerc} unit="%" onChange={handleInputChange} tooltipPlacement="right" tooltip="Percentual pago a intermediários ou corretores credenciados ao adquirir os bois magros. Aplicado na análise de resultados como custo adicional de imobilização operacional da reposição de estoque." error={errors.comissaoCompraPerc} />
+                        <InputGroup label="Comissão Compra" name="comissaoCompraPerc" value={inputs.comissaoCompraPerc} unit="%" onChange={handleInputChange} tooltipPlacement="right" tooltip="Percentual pago a intermediários ou corretores credenciados ao adquirir os animais magros. Aplicado na análise de resultados como custo adicional de imobilização operacional da reposição de estoque." error={errors.comissaoCompraPerc} />
                         <InputGroup label="Comissão Venda" name="comissaoVendaPerc" value={inputs.comissaoVendaPerc} unit="%" onChange={handleInputChange} tooltipPlacement="right" tooltip="Percentual descontado pela assessoria comercial e leiloaria na hora da liquidação dos animais confinados. Descontado do faturamento líquido na aba de Mercado e na análise de resultados." error={errors.comissaoVendaPerc} />
                       </div>
                       <div className="grid grid-cols-2 gap-4">
-                        <InputGroup label="Consumo Diesel" name="dieselLitrosCabecaDia" value={inputs.dieselLitrosCabecaDia} unit="L/cab/dia" onChange={handleInputChange} tooltipPlacement="right" tooltip="Demanda estimada do combustível de tratores e vagões misturadores diariamente por boi. Utilizado na análise de resultados nas despesas de tracionamento mecânico diário de alimento, e na aba ESG como base para calcular a queima de diesel nas emissões de CO2 equivalentes." error={errors.dieselLitrosCabecaDia} />
+                        <InputGroup label="Consumo Diesel" name="dieselLitrosCabecaDia" value={inputs.dieselLitrosCabecaDia} unit="L/ani/dia" onChange={handleInputChange} tooltipPlacement="right" tooltip="Demanda estimada do combustível de tratores e vagões misturadores diariamente por ani. Utilizado na análise de resultados nas despesas de tracionamento mecânico diário de alimento, e na aba ESG como base para calcular a queima de diesel nas emissões de CO2 equivalentes." error={errors.dieselLitrosCabecaDia} />
                         <InputGroup label="Preço Diesel" name="precoDiesel" value={inputs.precoDiesel} unit="R$/L" onChange={handleInputChange} isCurrency tooltipPlacement="right" tooltip="Valor de mercado do litro do óleo diesel posto em tanques na fazenda. Utilizado na análise de resultados para calcular o custo total de deslocamento de tratores industriais de distribuição de silagem." error={errors.precoDiesel} />
                       </div>
                       <InputGroup label="Despesas Extras" name="outrosDespesasValor" value={inputs.outrosDespesasValor} unit="R$/ani" onChange={handleInputChange} isCurrency tooltipPlacement="right" tooltip={`Provisão orçamentária emergencial por animal para gastos imprevistos com peças ou intercorrências. Utilizado na análise de resultados para compor as premissas de custos de contingências gerais do ciclo.`} error={errors.outrosDespesasValor} />
@@ -7336,7 +7318,7 @@ export default function App() {
                             />
                             <YAxis axisLine={false} tickLine={false} />
                             <Tooltip 
-                              labelFormatter={(val) => `VPL: ${formatCurrency(val)}`}
+                              labelFormatter={(val) => `VPL: ${formatCurrency(Number(val ?? 0))}`}
                               formatter={(val: any) => [Number(val ?? 0), 'Frequência']}
                             />
                             <ReferenceLine 
@@ -8092,8 +8074,8 @@ export default function App() {
                             tempoAlimentacao: { unit: '1 dia', suffix: 'dias', isCurrency: false },
                             quantidadeEsterco: { unit: '1 ton', suffix: 'ton', isCurrency: false },
                             areaAnimalM2: { unit: '1 m²', suffix: 'm²', isCurrency: false },
-                            animaisHa: { unit: '1 cab/ha', suffix: 'cab/ha', isCurrency: false },
-                            boisMaoDeObra: { unit: '1 cab/homem', suffix: 'bois', isCurrency: false }
+                            animaisHa: { unit: '1 ani/ha', suffix: 'ani/ha', isCurrency: false },
+                            boisMaoDeObra: { unit: '1 ani/homem', suffix: 'ani', isCurrency: false }
                           };
                           const meta = unitMeta[internalKey] || { unit: '1 p.p. (%)', suffix: '%', isCurrency: false };
 
@@ -8308,7 +8290,7 @@ export default function App() {
                                     <Tooltip 
                                       contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#f1f5f9', fontSize: 11 }}
                                       formatter={(value: any) => [`${value}%`, 'Probabilidade']}
-                                      labelFormatter={(label) => `VPL: ${formatCurrency(label)}`}
+                                      labelFormatter={(label) => `VPL: ${formatCurrency(Number(label ?? 0))}`}
                                     />
                                     <Legend wrapperStyle={{ color: '#64748b', fontSize: '9px', fontFamily: 'Inter', paddingTop: '25px' }} />
                                     {(() => {
@@ -9779,7 +9761,7 @@ export default function App() {
                             </div>
                           </div>
                           <div className="flex items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-850/60">
-                            <span className="text-[8px] font-bold text-slate-450 uppercase">Lote (cab.):</span>
+                            <span className="text-[8px] font-bold text-slate-450 uppercase">Lote (ani.):</span>
                             <div className="flex items-center gap-1.5">
                               <input
                                 type="number"
@@ -10167,7 +10149,7 @@ export default function App() {
                           <div className="flex justify-between items-center font-sans">
                             <span className="text-slate-400">Por Animal (IPCC Tier 1)</span>
                             <span className="font-bold text-indigo-400 font-mono text-[8.5px]">
-                              {results ? results.pegadaCarbonoTotal.toFixed(1) : '---'} kg CO2e/cab
+                              {results ? results.pegadaCarbonoTotal.toFixed(1) : '---'} kg CO2e/ani
                             </span>
                           </div>
                           <div className="flex justify-between items-center border-t border-slate-850/30 pt-1">
@@ -10245,7 +10227,7 @@ export default function App() {
                           <div className="flex justify-between items-center border-t border-slate-850/30 pt-1">
                             <span className="text-slate-400 font-sans">Área por Animal</span>
                             <span className="font-semibold text-purple-400 font-mono">
-                              {inputs.areaAnimalM2.toFixed(1)} m²/cab
+                              {inputs.areaAnimalM2.toFixed(1)} m²/ani
                             </span>
                           </div>
                         </div>
@@ -10262,7 +10244,7 @@ export default function App() {
                           </div>
                           <p className="text-lg font-bold text-slate-100 font-mono">
                             {results ? results.emissaoMetanoKg.toFixed(2) : '---'}
-                            <span className="text-[9px] font-bold text-slate-400 ml-1 font-mono">kg CH4/cab</span>
+                            <span className="text-[9px] font-bold text-slate-400 ml-1 font-mono">kg CH4/ani</span>
                           </p>
                         </div>
                         <div className="mt-2 pt-2 border-t border-slate-850/60 space-y-1 text-[8.5px]">
@@ -10273,7 +10255,7 @@ export default function App() {
                           <div className="flex justify-between items-center border-t border-slate-850/30 pt-1">
                             <span className="text-slate-400 font-sans">Créditos de Carbono (@ R$ {inputs.precoCreditoCarbono}/t)</span>
                             <span className="font-semibold text-emerald-300 font-mono">
-                              +{results ? formatCurrency(results.receitaCreditoCarbono) : '---'}/cab
+                              +{results ? formatCurrency(results.receitaCreditoCarbono) : '---'}/ani
                             </span>
                           </div>
                         </div>
@@ -10433,7 +10415,7 @@ export default function App() {
                         <div className="bg-[#070a13] p-1.5 rounded border border-slate-850 flex justify-between items-center text-[9px]">
                           <span className="text-slate-500 font-sans">Métrica individual por animal:</span>
                           <span className="font-mono text-slate-350 font-semibold">
-                            {results ? ((results.pegadaCarbonoTotal / 1000) / 0.14).toFixed(1) : '---'} árvores/cab
+                            {results ? ((results.pegadaCarbonoTotal / 1000) / 0.14).toFixed(1) : '---'} árvores/ani
                           </span>
                         </div>
                       </div>
@@ -10687,7 +10669,7 @@ export default function App() {
                           <div>
                             <h5 className="text-xs font-bold text-slate-100 mb-1 font-display">Rastreabilidade & Transparência</h5>
                             <p className="text-[11px] text-slate-400 leading-relaxed">
-                              Sistemas integrados de rastreamento de origem comprovam que o boi não proveio de áreas de desmate ilegal, terras indígenas ou reservas florestais protegidas. O monitoramento individual garante ao consumidor final no supermercado a integridade ética do produto que ele consome, tornando-se o passaporte obrigatório de exportação.
+                              Sistemas integrados de rastreamento de origem comprovam que o animal não proveio de áreas de desmate ilegal, terras indígenas ou reservas florestais protegidas. O monitoramento individual garante ao consumidor final no supermercado a integridade ética do produto que ele consome, tornando-se o passaporte obrigatório de exportação.
                             </p>
                           </div>
                         </div>
@@ -11717,7 +11699,7 @@ export default function App() {
                             });
                             actions.push({
                               id: 'emerg-vazao',
-                              title: 'Ampliar Vazão e Acesso à Água para 100L/cab',
+                              title: 'Ampliar Vazão e Acesso à Água para 100L/ani',
                               desc: 'Verificar se a pressão está acima de 15L/minuto. Efetuar limpeza tripla diária das pias.',
                               category: 'agua',
                               icon: <Zap className="w-4 h-4 text-emerald-400" />,
@@ -13877,9 +13859,9 @@ export default function App() {
                       { key: 'valorTerraHa', label: 'Valor da Terra (R$/ha)', ref: 40 },
                       { key: 'arrendamentoTerraPerc', label: 'Arrendamento (%)' },
                       { key: 'areaAnimalM2', label: 'Área por Animal (m²)' },
-                      { key: 'boisMaoDeObra', label: 'Bois/Homem', ref: 35 },
+                      { key: 'boisMaoDeObra', label: 'Ani/Homem', ref: 35 },
                       { key: 'encargosTrabalhistas', label: 'Encargos (%)' },
-                      { key: 'custoSanidadePorBoi', label: 'Sanidade (R$/boi)', ref: 20 },
+                      { key: 'custoSanidadePorBoi', label: 'Sanidade (R$/ani)', ref: 20 },
                       { key: 'outrosDespesasValor', label: 'Outras Despesas (R$)' },
                       { key: 'animaisHa', label: 'Animais por Hectare' },
                     ].map((item: any) => {
@@ -15579,7 +15561,7 @@ function HelpModal({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }
                           Mapeia a rentabilidade econômica líquida escalonada por área de ocupação, integrando lotação física e probabilidade real de sobrevivência zootécnica.
                         </p>
                         <div className="p-3 bg-slate-950/90 rounded-xl border border-slate-800 font-mono text-xs text-emerald-400 select-all my-3 text-center overflow-x-auto">
-                          VPL_ha = VPL × (1 - Mortalidade_% / 100) × Lotação_cab/ha
+                          VPL_ha = VPL × (1 - Mortalidade_% / 100) × Lotação_ani/ha
                         </div>
                         <p className="text-[10px] text-slate-500 leading-relaxed font-mono">
                           Mortalidade % = Percentual de perdas acumuladas; Lotação = Número médio de cabeças comportadas por hectare.

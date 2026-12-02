@@ -2208,7 +2208,7 @@ export function runModelCalibration(
 
   return {
     version: totalVinculado > 0
-      ? `Calibração Real (${totalVinculado} cab)`
+      ? `Calibração Real (${totalVinculado} ani)`
       : 'Base NASEM 2016 (1.00x)',
     multiplierGmd: Math.round(multGmd * 100) / 100,
     multiplierEgs: Math.round(multEgs * 100) / 100,

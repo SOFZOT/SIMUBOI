@@ -1248,7 +1248,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
     setCalibration(prev => ({
       ...prev,
       ...calibrated,
-      version: `Calibração Real (${animaisComAbate.length} cab)`
+      version: `Calibração Real (${animaisComAbate.length} ani)`
     }));
     setNeedsCalibration(false);
 
@@ -1259,7 +1259,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
         usuarioId: 'Gerente Operacional',
         loteId: selectedLotId,
         hashEntradas: 'CALIB-REAL-' + animaisComAbate.length,
-        dadosSalvos: `Calibração Real (${animaisComAbate.length} cab): GMD=${calibrated.multiplierGmd.toFixed(2)}x, EGS=${calibrated.multiplierEgs.toFixed(2)}x, RC=${calibrated.multiplierRendimento.toFixed(2)}x (MAE=${calibrated.maeCarcaca} kg).`,
+        dadosSalvos: `Calibração Real (${animaisComAbate.length} ani): GMD=${calibrated.multiplierGmd.toFixed(2)}x, EGS=${calibrated.multiplierEgs.toFixed(2)}x, RC=${calibrated.multiplierRendimento.toFixed(2)}x (MAE=${calibrated.maeCarcaca} kg).`,
         versaoModelo: calibrated.version,
         versaoRegrasContrato: activeContract.id
       },
@@ -1640,7 +1640,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
     const rmseSampleEgs = Math.sqrt(sumSqErrEgs / countExams);
 
     const newCalibration: RTUModelCalibration = {
-      version: `Amostragem Lote (${countExams} cab)`,
+      version: `Amostragem Lote (${countExams} ani)`,
       multiplierGmd: Math.round(multGmd * 100) / 100,
       multiplierEgs: Math.round(multEgs * 100) / 100,
       multiplierRendimento: Math.round((1.0 + (multAol - 1.0) * 0.08) * 100) / 100,
@@ -1662,7 +1662,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
         usuarioId: 'Gerente Operacional',
         loteId: selectedLotId,
         hashEntradas: 'EXTRAPOL-' + countExams,
-        dadosSalvos: `Extrapolação NASEM por amostra (${countExams} cab): AOL=${newCalibration.multiplierAol?.toFixed(2)}x, EGS=${newCalibration.multiplierEgs.toFixed(2)}x, IMF=${newCalibration.multiplierImf?.toFixed(2)}x, GMD=${newCalibration.multiplierGmd.toFixed(2)}x.`,
+        dadosSalvos: `Extrapolação NASEM por amostra (${countExams} ani): AOL=${newCalibration.multiplierAol?.toFixed(2)}x, EGS=${newCalibration.multiplierEgs.toFixed(2)}x, IMF=${newCalibration.multiplierImf?.toFixed(2)}x, GMD=${newCalibration.multiplierGmd.toFixed(2)}x.`,
         versaoModelo: newCalibration.version,
         versaoRegrasContrato: activeContract.id
       },
@@ -1670,7 +1670,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
     ]);
 
     showRtuToast(
-      `Amostra (${countExams} cab) extrapolada contra curva NASEM no DOF exato:\nAOL ${newCalibration.multiplierAol?.toFixed(2)}x • EGS ${newCalibration.multiplierEgs.toFixed(2)}x • IMF ${newCalibration.multiplierImf?.toFixed(2)}x • GMD ${newCalibration.multiplierGmd.toFixed(2)}x`,
+      `Amostra (${countExams} ani) extrapolada contra curva NASEM no DOF exato:\nAOL ${newCalibration.multiplierAol?.toFixed(2)}x • EGS ${newCalibration.multiplierEgs.toFixed(2)}x • IMF ${newCalibration.multiplierImf?.toFixed(2)}x • GMD ${newCalibration.multiplierGmd.toFixed(2)}x`,
       'success'
     );
   };
@@ -1715,9 +1715,9 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
     doc.setFontSize(9);
     doc.setTextColor(50, 50, 50);
     doc.text(`Prontos na Janela Imediata (t* Robusto <= ${threshold1}d): ${lotKPIs.prontosImediato} de ${filteredAnimals.length}`, 15, 82);
-    doc.text(`Lucro Medio Hoje (Dia ${maxExamDiaLote}): R$ ${lotKPIs.avgLucroHoje.toFixed(2)} / cab`, 15, 87);
-    doc.text(`Lucro Medio no Otimo Robusto (t* medio ${avgLoteOptimumRobusto}d): R$ ${lotKPIs.avgLucroOtimo.toFixed(2)} / cab`, 15, 92);
-    doc.text(`Ganho Marginal Esperado com Otimizacao: R$ ${lotKPIs.ganhoMarginalTotal.toFixed(2)} no lote (${lotKPIs.ganhoMarginalCab >= 0 ? '+' : ''}R$ ${lotKPIs.ganhoMarginalCab.toFixed(2)}/cab)`, 15, 97);
+    doc.text(`Lucro Medio Hoje (Dia ${maxExamDiaLote}): R$ ${lotKPIs.avgLucroHoje.toFixed(2)} / ani`, 15, 87);
+    doc.text(`Lucro Medio no Otimo Robusto (t* medio ${avgLoteOptimumRobusto}d): R$ ${lotKPIs.avgLucroOtimo.toFixed(2)} / ani`, 15, 92);
+    doc.text(`Ganho Marginal Esperado com Otimizacao: R$ ${lotKPIs.ganhoMarginalTotal.toFixed(2)} no lote (${lotKPIs.ganhoMarginalCab >= 0 ? '+' : ''}R$ ${lotKPIs.ganhoMarginalCab.toFixed(2)}/ani)`, 15, 97);
     doc.text(`Risco de Prejuizo na Janela Otima: ${lotKPIs.riscoMedioOtimo.toFixed(1)}% (Tolerancia: ${(riskTolerance * 100).toFixed(0)}%)`, 15, 102);
 
     doc.setFont('helvetica', 'bold');
@@ -1900,7 +1900,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
               </button>
             </div>
             <div className="bg-[#060912] px-3 py-1.5 rounded-lg border border-slate-800/80">
-              <span className="text-[9px] font-bold text-slate-500 uppercase block">Dieta/Cab/Dia</span>
+              <span className="text-[9px] font-bold text-slate-500 uppercase block">Dieta/Ani/Dia</span>
               <span className="font-mono font-bold text-teal-400 tabular-nums">R$ {dailyFeedCostWithSobras.toFixed(2)}</span>
             </div>
             <div className="bg-[#060912] px-3 py-1.5 rounded-lg border border-slate-800/80">
@@ -1960,7 +1960,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
                       <span className={`text-2xl font-display font-bold font-mono tabular-nums ${lotKPIs.ganhoMarginalCab >= 0 ? 'text-emerald-400' : 'text-amber-400'}`}>
                         {lotKPIs.ganhoMarginalCab >= 0 ? '+' : ''}R$ {lotKPIs.ganhoMarginalCab.toFixed(2)}
                       </span>
-                      <span className="text-xs text-slate-400">/ cab</span>
+                      <span className="text-xs text-slate-400">/ ani</span>
                     </div>
                     <p className="text-[11px] text-slate-400 font-mono tabular-nums">
                       Total no lote: R$ {lotKPIs.ganhoMarginalTotal.toFixed(2)} ({lotKPIs.ganhoPct >= 0 ? '+' : ''}{lotKPIs.ganhoPct.toFixed(1)}% sobre Dia {maxExamDiaLote})
@@ -1977,7 +1977,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
                       <span className="text-2xl font-display font-bold text-white font-mono tabular-nums">
                         {lotKPIs.prontosImediato}
                       </span>
-                      <span className="text-xs text-slate-400">/ {filteredAnimals.length} cab</span>
+                      <span className="text-xs text-slate-400">/ {filteredAnimals.length} ani</span>
                     </div>
                     <p className="text-[11px] text-amber-400 flex items-center gap-1.5 font-medium">
                       <Target className="w-3.5 h-3.5 shrink-0" />
@@ -2646,7 +2646,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div className="bg-[#0e1422] p-4 rounded-xl border border-slate-800/80 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">Curva de Lucro Esperado (R$/cab)</h3>
+                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">Curva de Lucro Esperado (R$/ani)</h3>
                     <span className="text-[10px] text-slate-400">Banda P10–P90</span>
                   </div>
                   <div className="h-60">
@@ -2795,7 +2795,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <div className="bg-[#0e1422] p-4 rounded-xl border border-slate-800/80 space-y-3">
                   <div className="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">Lucro Médio do Lote (R$/cab vs DOF)</h3>
+                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">Lucro Médio do Lote (R$/ani vs DOF)</h3>
                     <span className="text-[10px] text-slate-400">Intervalo P10–P90</span>
                   </div>
                   <div className="h-60">
@@ -2807,7 +2807,7 @@ export const UltrasoundSlaughterModule: React.FC<UltrasoundSlaughterModuleProps>
                         <Tooltip contentStyle={{ backgroundColor: '#090d16', border: '1px solid #1e293b', borderRadius: '10px', fontSize: '11px' }} />
                         <ReferenceLine x={lotOptimalDay} stroke="#10b981" strokeDasharray="3 3" label={{ value: `Ótimo (${lotOptimalDay}d)`, fill: '#10b981', fontSize: 9 }} />
                         <Area type="monotone" dataKey="lucroP90" stroke="transparent" fill="#10b981" fillOpacity={0.07} name="Teto P90 (R$)" />
-                        <Area type="monotone" dataKey="lucroMedio" stroke="#10b981" strokeWidth={2.5} fill="#10b981" fillOpacity={0.14} name="Lucro Médio (R$/cab)" />
+                        <Area type="monotone" dataKey="lucroMedio" stroke="#10b981" strokeWidth={2.5} fill="#10b981" fillOpacity={0.14} name="Lucro Médio (R$/ani)" />
                         <Area type="monotone" dataKey="lucroP10" stroke="transparent" fill="#f87171" fillOpacity={0.07} name="Piso P10 (R$)" />
                       </AreaChart>
                     </ResponsiveContainer>

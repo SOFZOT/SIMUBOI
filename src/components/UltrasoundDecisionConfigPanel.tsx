@@ -530,7 +530,7 @@ export const UltrasoundDecisionConfigPanel: React.FC<UltrasoundDecisionConfigPan
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
                 <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">
-                  Lucro Esperado do Próximo Lote (R$/cab/dia)
+                  Lucro Esperado do Próximo Lote (R$/ani/dia)
                 </label>
                 <input
                   type="number"
@@ -578,7 +578,7 @@ export const UltrasoundDecisionConfigPanel: React.FC<UltrasoundDecisionConfigPan
                   Sugestão Automática pelos Parâmetros
                 </span>
                 <span className="text-slate-300 font-mono tabular-nums">
-                  R$ {autoBaySuggested.toFixed(2)}/cab/dia ({(365 / Math.max(30, (inputs.tempoAlimentacao || 90) + bayTurnoverConfig.vazioSanitarioDias)).toFixed(2)} giros/ano)
+                  R$ {autoBaySuggested.toFixed(2)}/ani/dia ({(365 / Math.max(30, (inputs.tempoAlimentacao || 90) + bayTurnoverConfig.vazioSanitarioDias)).toFixed(2)} giros/ano)
                 </span>
               </div>
               <button
@@ -599,7 +599,7 @@ export const UltrasoundDecisionConfigPanel: React.FC<UltrasoundDecisionConfigPan
             <div className="p-3 bg-[#060912] rounded-lg border border-slate-800/70 font-mono text-[11px] text-slate-300">
               Objetivo ajustado: max [ E[L(t)] − π_baia · t ] − λ · CVaR95(t)
               <span className="block text-[10px] font-sans text-slate-400 mt-1">
-                Cada dia extra retendo o boi desconta R$ {bayTurnoverConfig.enabled ? bayTurnoverConfig.dailyOpportunityCost.toFixed(2) : '0.00'}/cab por ocupar a baia do próximo ciclo.
+                Cada dia extra retendo o animal desconta R$ {bayTurnoverConfig.enabled ? bayTurnoverConfig.dailyOpportunityCost.toFixed(2) : '0.00'}/ani por ocupar a baia do próximo ciclo.
               </span>
             </div>
           </div>
